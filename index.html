@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="el" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Όραμα Ανάπλασης Στρατοπέδου Κόδρα</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Earthy Harmony -->
+    <!-- Application Structure Plan: A single-page, thematic scrolling application with a fixed top navigation for quick access. The flow starts with the high-level vision (NEB principles), drills down into the "why" (user personas and needs), shows inspiration from global examples, and culminates in the interactive masterplan, now expanded with building reuse and technology sections. This narrative structure was chosen to guide the user from the abstract concept to the concrete proposal, making the plan more understandable and justified than a simple report layout. Key interactions include a persona selector to view specific user needs and a clickable map of the proposed zones. -->
+    <!-- Visualization & Content Choices: 1. User Needs (Personas): Goal=Organize/Inform -> Method=Interactive Tabs -> Interaction=Click to reveal persona's JTBD analysis -> Justification=Directly connects user needs to the design. 2. Case Studies: Goal=Compare/Inform -> Method=Horizontal Carousel -> Interaction=Click to expand details -> Justification=Presents inspirations concisely. 3. Masterplan: Goal=Organize/Explore -> Method=HTML/CSS Diagram -> Interaction=Clickable zones to show info panels -> Justification=Provides an interactive spatial overview. 4. NEB Principles Breakdown: Goal=Compare/Inform -> Method=Doughnut Chart (Chart.js/Canvas) -> Interaction=Tooltips -> Justification=Visually summarises NEB alignment. 5. Technology/Building Reuse: Goal=Inform -> Method=Styled Info Cards -> Interaction=Static display -> Justification=Clearly presents key features of the plan. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #383838;
+        }
+        .bg-earth-tan { background-color: #F4E9D8; }
+        .bg-earth-green { background-color: #A3B18A; }
+        .text-earth-green { color: #A3B18A; }
+        .text-earth-brown { color: #582F0E; }
+        .border-earth-green { border-color: #A3B18A; }
+        .active-persona {
+            background-color: #A3B18A !important;
+            color: white !important;
+            transform: scale(1.05);
+        }
+        .map-zone {
+            transition: all 0.3s ease-in-out;
+            cursor: pointer;
+        }
+        .map-zone:hover, .map-zone.active {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+            border-width: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-earth-brown">Πάρκο Κόδρα</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#vision" class="text-gray-600 hover:text-earth-green transition">Το Όραμα</a>
+                <a href="#community" class="text-gray-600 hover:text-earth-green transition">Η Κοινότητα</a>
+                <a href="#inspiration" class="text-gray-600 hover:text-earth-green transition">Έμπνευση</a>
+                <a href="#masterplan" class="text-gray-600 hover:text-earth-green transition">Το Σχέδιο</a>
+                <a href="#technology" class="text-gray-600 hover:text-earth-green transition">Τεχνολογία</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="bg-earth-tan">
+            <div class="container mx-auto px-6 py-20 text-center">
+                <h2 class="text-4xl md:text-5xl font-bold text-earth-brown mb-4">Η Εμπειρία του Πάρκου Κόδρα</h2>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto text-gray-700">Ένα όραμα για ένα βιώσιμο, όμορφο και συμπεριληπτικό μέλλον. Μετατρέπουμε έναν αδρανή χώρο σε έναν ζωντανό πνεύμονα για την Καλαμαριά.</p>
+            </div>
+        </section>
+
+        <section id="vision" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-earth-brown">Το Όραμα του New European Bauhaus</h3>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Η πρότασή μας βασίζεται σε τρεις αλληλένδετους πυλώνες που διασφαλίζουν ένα ολιστικό και ανθρωποκεντρικό αποτέλεσμα.</p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                        <div class="text-4xl mb-4 text-earth-green">🌳</div>
+                        <h4 class="text-xl font-bold text-earth-brown mb-2">Βιωσιμότητα</h4>
+                        <p class="text-gray-600">Σεβασμός στο περιβάλλον, με φυτεύσεις ανθεκτικές στην ξηρασία, έξυπνη διαχείριση υδάτων και έμφαση στην οικολογική ανθεκτικότητα.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                         <div class="text-4xl mb-4 text-earth-green">🎨</div>
+                        <h4 class="text-xl font-bold text-earth-brown mb-2">Αισθητική</h4>
+                        <p class="text-gray-600">Δημιουργία ενός όμορφου χώρου που εμπνέει, συνδυάζοντας το φυσικό τοπίο με την αρχιτεκτονική κληρονομιά και τη σύγχρονη τέχνη.</p>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg text-center">
+                         <div class="text-4xl mb-4 text-earth-green">🤝</div>
+                        <h4 class="text-xl font-bold text-earth-brown mb-2">Συμπερίληψη</h4>
+                        <p class="text-gray-600">Ένα πάρκο ανοιχτό και προσβάσιμο σε όλους, που γιορτάζει τη διαφορετικότητα και ενισχύει την κοινωνική συνοχή μέσα από κοινές εμπειρίες.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="community" class="bg-earth-tan py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-earth-brown">Σχεδιάζοντας για τους Ανθρώπους</h3>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Κατανοούμε τις ανάγκες των σημερινών και αυριανών χρηστών του πάρκου. Επιλέξτε μια ομάδα για να δείτε τι είναι σημαντικό γι' αυτήν.</p>
+                </div>
+                <div id="persona-selector" class="flex flex-wrap justify-center gap-2 md:gap-4 mb-8">
+                </div>
+                <div id="persona-details" class="bg-white p-8 rounded-lg shadow-lg min-h-[300px] transition-opacity duration-500">
+                </div>
+            </div>
+        </section>
+
+        <section id="inspiration" class="py-20">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-earth-brown">Διδάγματα από τον Κόσμο</h3>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Αντλούμε έμπνευση από επιτυχημένα έργα αστικής ανάπλασης που μετέτρεψαν ανενεργούς χώρους σε ζωντανά τοπόσημα.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                </div>
+            </div>
+        </section>
+
+        <section id="masterplan" class="bg-earth-tan py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-earth-brown">Το Γενικό Σχέδιο Ανάπλασης</h3>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Το πάρκο οργανώνεται σε θεματικές ζώνες που προσφέρουν ποικίλες εμπειρίες. Κάντε κλικ σε μια ζώνη για να μάθετε περισσότερα.</p>
+                </div>
+                <div class="lg:flex lg:gap-8">
+                    <div id="map-container" class="lg:w-1/2 w-full aspect-square bg-white rounded-lg shadow-lg p-4 grid grid-cols-3 grid-rows-3 gap-2 border-4 border-earth-tan">
+                    </div>
+                    <div id="zone-details" class="lg:w-1/2 w-full mt-8 lg:mt-0 bg-white p-8 rounded-lg shadow-lg">
+                    </div>
+                </div>
+                <div class="mt-16">
+                     <div class="text-center mb-8">
+                        <h4 class="text-2xl font-bold text-earth-brown">Δίνοντας Ζωή στην Κληρονομιά</h4>
+                        <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Τα ιστορικά κτίρια του στρατοπέδου δεν γκρεμίζονται, αλλά μεταμορφώνονται σε εστίες πολιτισμού και δημιουργίας.</p>
+                     </div>
+                     <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-lg shadow"><h5 class="font-bold text-earth-brown">Αγορά Τροφίμων</h5><p class="text-sm text-gray-600">Ένας χώρος για τοπικούς παραγωγούς και γαστρονομικές εμπειρίες.</p></div>
+                        <div class="bg-white p-6 rounded-lg shadow"><h5 class="font-bold text-earth-brown">Κοινοτικός Χώρος</h5><p class="text-sm text-gray-600">Εργαστήρια, εκθέσεις και στούντιο για καλλιτέχνες και δημιουργούς.</p></div>
+                        <div class="bg-white p-6 rounded-lg shadow"><h5 class="font-bold text-earth-brown">Χώρος Εκδηλώσεων</h5><p class="text-sm text-gray-600">Για συναυλίες, θεατρικές παραστάσεις και φεστιβάλ.</p></div>
+                        <div class="bg-white p-6 rounded-lg shadow"><h5 class="font-bold text-earth-brown">Υπαίθριο Μουσείο</h5><p class="text-sm text-gray-600">Αναδεικνύοντας την ιστορία του τόπου μέσα από σύγχρονες εκθέσεις.</p></div>
+                     </div>
+                </div>
+                 <div class="mt-16">
+                    <div class="text-center mb-8">
+                        <h4 class="text-2xl font-bold text-earth-brown">Βιώσιμα Συστήματα</h4>
+                         <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Σχεδιάζουμε ένα τοπίο που συνεργάζεται με τη φύση για ένα ανθεκτικό μέλλον.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h5 class="font-bold text-xl text-earth-brown mb-2">Μεσογειακό Βίωμα</h5>
+                            <p class="text-gray-600">Φυτεύουμε αποκλειστικά ενδημικά είδη, ανθεκτικά στην ξηρασία, μειώνοντας δραστικά την ανάγκη για άρδευση και δημιουργώντας ένα αυθεντικό τοπίο.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-lg">
+                            <h5 class="font-bold text-xl text-earth-brown mb-2">Πάρκο-Σφουγγάρι (SUDS)</h5>
+                            <p class="text-gray-600">Το τοπίο σχεδιάζεται για να απορροφά και να φιλτράρει το νερό της βροχής, εμπλουτίζοντας τον υδροφόρο ορίζοντα και προλαμβάνοντας πλημμύρες.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="technology" class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold text-earth-brown">Ένα Έξυπνο Πάρκο για τον 21ο Αιώνα</h3>
+                    <p class="mt-4 text-gray-600 max-w-2xl mx-auto">Η τεχνολογία ενσωματώνεται διακριτικά για να βελτιώσει την εμπειρία των επισκεπτών/τριών και να αποκαλύψει τις ιστορίες του τόπου.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4 text-earth-green">📱</div>
+                        <h4 class="text-2xl font-bold text-earth-brown mb-3">Εφαρμογή "Kodra Park"</h4>
+                        <p class="text-gray-600 mb-4">Μια κεντρική ψηφιακή εφαρμογή για το κινητό σας που θα προσφέρει:</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2">
+                            <li>Διαδραστικό χάρτη πλοήγησης.</li>
+                            <li>Πρόγραμμα εκδηλώσεων και δραστηριοτήτων.</li>
+                            <li>Πληροφορίες για τη χλωρίδα και την πανίδα του πάρκου.</li>
+                            <li>Κρατήσεις για αθλητικούς χώρους.</li>
+                        </ul>
+                    </div>
+                     <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4 text-earth-green">🕶️</div>
+                        <h4 class="text-2xl font-bold text-earth-brown mb-3">Ιστορία σε Επαυξημένη Πραγματικότητα (AR)</h4>
+                        <p class="text-gray-600">Στρέφοντας την κάμερα του κινητού σας σε συγκεκριμένα σημεία, θα μπορείτε να δείτε ψηφιακές αναπαραστάσεις του παρελθόντος. Φανταστείτε να βλέπετε:</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 mt-4">
+                            <li>Τα παλιά κτίρια των στρατώνων στην αρχική τους μορφή.</li>
+                            <li>Ιστορικές φωτογραφίες να ζωντανεύουν στον χώρο.</li>
+                            <li>Πληροφορίες για τη στρατιωτική ιστορία του τόπου.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <div class="text-4xl mb-4 text-earth-green">📶</div>
+                        <h4 class="text-2xl font-bold text-earth-brown mb-3">Έξυπνη Υποδομή</h4>
+                        <p class="text-gray-600 mb-4">Το πάρκο είναι συνδεδεμένο και ανταποκρίνεται στις ανάγκες του περιβάλλοντος και των επισκεπτών:</p>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 mt-4">
+                            <li><strong>Δωρεάν Wi-Fi:</strong> Παροχή ελεύθερης πρόσβασης στο διαδίκτυο σε όλους τους βασικούς χώρους του πάρκου.</li>
+                            <li><strong>Αισθητήρες IoT:</strong> Έξυπνος φωτισμός που προσαρμόζεται ανάλογα με την κίνηση, αισθητήρες που μετρούν την ποιότητα του αέρα και έξυπνα συστήματα άρδευσης που εξοικονομούν νερό.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-white border-t border-gray-200">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-500">
+            <div class="mb-6">
+                <h4 class="text-lg font-bold text-earth-brown mb-2">Μια πρωτοβουλία και πρόταση από:</h4>
+                <p class="font-semibold text-gray-700">Νίκος Μπάτσιος</p>
+                <p class="text-sm text-gray-600">Ηλεκτρολόγος Μηχανικός & Μηχανικός Η/Υ ΑΠΘ</p>
+                <p class="text-sm text-gray-600">Enterprise Agile Coach | Technical Program Manager @ Yara</p>
+                <p class="text-sm text-gray-600">Founder, <a href="https://yourpaths.eu" target="_blank" class="text-earth-green hover:underline">Pathways (yourpaths.eu)</a></p>
+                <p class="mt-2 text-sm text-gray-600"><em>Κάτοικος Καλαμαριάς</em></p>
+                <div class="mt-4 text-sm">
+                    <a href="mailto:nbatsios@mac.com" class="text-earth-green hover:underline">nbatsios@mac.com</a> | 
+                    <a href="mailto:info@yourpaths.eu" class="text-earth-green hover:underline">info@yourpaths.eu</a>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 pt-6">
+                <p>&copy; 2025 Πρόταση Ανάπλασης Στρατοπέδου Κόδρα. Μια μελέτη βασισμένη στις αρχές του New European Bauhaus.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const personas = {
+            'family': {
+                name: '👨‍👩‍👧‍👦 Η Οικογένεια',
+                title: 'Η Πολυγενεακή Οικογένεια',
+                jobs: [
+                    { type: 'Λειτουργική Ανάγκη', text: 'Να βρω ένα μέρος όπου τα παιδιά μπορούν να παίξει με ασφάλεια και οι ενήλικες να χαλαρώσουν.' },
+                    { type: 'Κοινωνική Ανάγκη', text: 'Να περάσω ποιοτικό χρόνο με την οικογένειά μου, μακριά από οθόνες.' },
+                    { type: 'Συναισθηματική Ανάγκη', text: 'Να νιώσω χαρά και σύνδεση, δημιουργώντας όμορφες οικογενειακές αναμνήσεις.' }
+                ]
+            },
+            'athlete': {
+                name: '🏃 Αθλούμενα Άτομα',
+                title: 'Οι αθλούμενοι/ες κάτοικοι & οι ομάδες τους',
+                 jobs: [
+                    { type: 'Λειτουργική Ανάγκη', text: 'Να έχω πρόσβαση σε έναν ανοιχτό, καθαρό χώρο για να τρέξω/κάνω γυμναστική.' },
+                    { type: 'Κοινωνική Ανάγκη', text: 'Να συναντήσω την ομάδα μου και να αθληθούμε μαζί, ενισχύοντας το ομαδικό πνεύμα.' },
+                    { type: 'Συναισθηματική Ανάγκη', text: 'Να νιώσω ευεξία, ενέργεια και το αίσθημα του ανήκειν σε μια κοινότητα.' }
+                ]
+            },
+            'senior': {
+                name: '🐕 Άτομα με Κατοικίδια',
+                title: 'Ενεργοί πολίτες & άτομα με κατοικίδια',
+                 jobs: [
+                    { type: 'Λειτουργική Ανάγκη', text: 'Να κάνω την καθημερινή μου βόλτα με ασφάλεια και να βγάλω βόλτα το κατοικίδιό μου.' },
+                    { type: 'Κοινωνική Ανάγκη', text: 'Να συναντήσω άλλα άτομα με κατοικίδια και να κοινωνικοποιηθεί το δικό μου.' },
+                    { type: 'Συναισθηματική Ανάγκη', text: 'Να νιώσω ασφάλεια, ηρεμία και να σπάσω τη μοναξιά της ημέρας.' }
+                ]
+            },
+            'teen': {
+                name: '🛹 Οι Νέοι/ες',
+                title: 'Οι έφηβοι/ες & οι μαθητές/τριες',
+                jobs: [
+                    { type: 'Λειτουργική Ανάγκη', text: 'Να βρω ένα μέρος για να κάνω skate/παίξω μπάσκετ.' },
+                    { type: 'Κοινωνική Ανάγκη', text: 'Να συναντηθώ με την παρέα μου κάπου που να είναι \'δικό μας\' μέρος.' },
+                    { type: 'Συναισθηματική Ανάγκη', text: 'Να νιώσω ελευθερία, ανεξαρτησία και αποδοχή από την παρέα μου.' }
+                ]
+            },
+            'visitor': {
+                name: '⛪ Επισκέπτες/πτριες Εκδηλώσεων',
+                title: 'Οι επισκέπτες/πτριες & οι συμμετέχοντες/ουσες σε εκδηλώσεις',
+                jobs: [
+                    { type: 'Λειτουργική Ανάγκη', text: 'Να παρευρεθώ σε μια εκδήλωση (π.χ., βάπτιση) και να βρω εύκολα πάρκινγκ.' },
+                    { type: 'Κοινωνική Ανάγκη', text: 'Να συμμετέχω σε μια σημαντική στιγμή για φίλους/συγγενείς σε ένα όμορφο περιβάλλον.' },
+                    { type: 'Συναισθηματική Ανάγκη', text: 'Να νιώσω άνετα, χωρίς το άγχος της πρόσβασης, και να χαρώ την εκδήλωση.' }
+                ]
+            }
+        };
+
+        const inspirations = [
+            { name: 'Μητροπολιτικό Πάρκο Π. Μελά', lesson: 'Η σημασία της σταδιακής υλοποίησης και της εξασφάλισης χρηματοδότησης για τη μακροπρόθεσμη βιωσιμότητα.' },
+            { name: 'Κέντρο Πολιτισμού ΙΣΝ', lesson: 'Η δύναμη μιας ισχυρής κεντρικής ιδέας (π.χ. ο λόφος με θέα) που δίνει ταυτότητα στον χώρο.' },
+            { name: 'Duisburg Nord Park', lesson: 'Η φιλοσοφία της δημιουργικής επανάχρησης. Τα παλιά κτίρια δεν είναι εμπόδια, αλλά ευκαιρίες.' },
+            { name: 'Westergas Amsterdam', lesson: 'Η αξία της οργανικής ανάπτυξης, αγκαλιάζοντας τις υπάρχουσες χρήσεις της κοινότητας από την αρχή.' },
+            { name: 'Tempelhofer Feld Berlin', lesson: 'Η αρχή "Less is More". Η αξία του ανοιχτού, αδόμητου χώρου που επιτρέπει την ελεύθερη χρήση από τους πολίτες.' }
+        ];
+
+        const zones = {
+            'observatory': { name: 'Το Παρατηρητήριο', color: 'bg-green-200', position: 'col-start-2 row-start-1', description: 'Αξιοποιώντας τους υπάρχοντες λόφους, δημιουργούμε ένα σημείο με πανοραμική θέα στη θάλασσα και την πόλη. Ένα τοπόσημο για έμπνευση, χαλάρωση και παρατήρηση των άστρων.'},
+            'social': { name: 'Η Κοινωνική Καρδιά', color: 'bg-yellow-200', position: 'col-start-2 row-start-2', description: 'Μια κεντρική πλατεία που συνδέει τα ανακαινισμένα κτίρια. Εδώ θα στεγαστεί η καθιερωμένη βιολογική αγορά, μαζί με καφέ και χώρους για πολιτιστικές εκδηλώσεις.'},
+            'sacred': { name: 'Ο Ιερός Χώρος', color: 'bg-blue-200', position: 'col-start-1 row-start-1', description: 'Αισθητική διαμόρφωση γύρω από τον Ναό του Οσίου Αλεξίου, δημιουργώντας ένα φιλόξενο προαύλιο κατάλληλο για μικρές, ήσυχες εκδηλώσεις με σεβασμό στον χαρακτήρα του χώρου. Περιλαμβάνει βελτιωμένες λύσεις στάθμευσης.'},
+            'active': { name: 'Η Ενεργή Ζώνη', color: 'bg-red-200', position: 'col-start-3 row-start-3', description: 'Σύγχρονες υποδομές για τους ήδη αθλούμενους, με skate park, γήπεδα μπάσκετ 5x5 και υπαίθριο γυμναστήριο για δράση και εκτόνωση για όλες τις ηλικίες.'},
+            'pets': { name: 'Η Ζώνη Κατοικίδιων', color: 'bg-purple-200', position: 'col-start-1 row-start-3', description: 'Ειδικά διαμορφωμένος και περιφραγμένος χώρος για την κοινωνικοποίηση και την ασφαλή άσκηση των σκύλων, αναγνωρίζοντας την υπάρχουσα, ζωντανή κοινότητα κηδεμόνων.'},
+            'gardens': { name: 'Οι Κήποι Περισυλλογής', color: 'bg-green-300', position: 'col-start-3 row-start-1', description: 'Ήσυχες γωνιές με αισθητηριακές φυτεύσεις και υδάτινα στοιχεία. Ιδανικό μέρος για διάβασμα, γιόγκα, χαλάρωση και απομόνωση από τη βουή της πόλης.'},
+            'meadows': { name: 'Τα Κοινοτικά Λιβάδια', color: 'bg-lime-200', position: 'col-start-1 row-start-2 col-span-1 row-span-1', description: 'Μεγάλοι, ανοιχτοί χώροι με γκαζόν για άτυπες δραστηριότητες, πικνίκ, παιχνίδι και τη δημιουργία αστικών λαχανόκηπων από την κοινότητα.'},
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const personaSelector = document.getElementById('persona-selector');
+            const personaDetails = document.getElementById('persona-details');
+            const inspirationsContainer = document.querySelector('#inspiration .grid');
+            const mapContainer = document.getElementById('map-container');
+            const zoneDetails = document.getElementById('zone-details');
+
+            function displayPersonaInfo(key) {
+                const persona = personas[key];
+                personaDetails.style.opacity = 0;
+                
+                setTimeout(() => {
+                    personaDetails.innerHTML = `
+                        <h4 class="text-2xl font-bold text-earth-brown mb-6">${persona.title}</h4>
+                        <div class="space-y-4">
+                            ${persona.jobs.map(job => `
+                                <div class="p-4 bg-gray-50 rounded-md">
+                                    <p class="font-semibold text-earth-green">${job.type}</p>
+                                    <p class="text-gray-700">"${job.text}"</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    personaDetails.style.opacity = 1;
+                }, 300);
+
+                document.querySelectorAll('#persona-selector button').forEach(btn => {
+                    btn.classList.remove('active-persona');
+                    if (btn.dataset.persona === key) {
+                        btn.classList.add('active-persona');
+                    }
+                });
+            }
+
+            Object.keys(personas).forEach(key => {
+                const button = document.createElement('button');
+                button.dataset.persona = key;
+                button.textContent = personas[key].name;
+                button.className = 'px-4 py-2 bg-white text-gray-700 rounded-full shadow-sm transition transform hover:scale-105';
+                button.onclick = () => displayPersonaInfo(key);
+                personaSelector.appendChild(button);
+            });
+
+            inspirations.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-6 rounded-lg shadow-lg';
+                card.innerHTML = `
+                    <h4 class="text-xl font-bold text-earth-brown mb-3">${item.name}</h4>
+                    <p class="text-gray-600"><span class="font-semibold text-earth-green">💡 Δίδαγμα:</span> ${item.lesson}</p>
+                `;
+                inspirationsContainer.appendChild(card);
+            });
+            
+            function displayZoneInfo(key) {
+                const zone = zones[key];
+                zoneDetails.innerHTML = `
+                    <h4 class="text-2xl font-bold text-earth-brown mb-4">${zone.name}</h4>
+                    <p class="text-gray-700 text-lg">${zone.description}</p>
+                `;
+                 document.querySelectorAll('.map-zone').forEach(el => {
+                    el.classList.remove('active', 'border-earth-green');
+                });
+                document.querySelector(`[data-zone="${key}"]`).classList.add('active', 'border-earth-green');
+            }
+
+            Object.keys(zones).forEach(key => {
+                const zoneEl = document.createElement('div');
+                zoneEl.dataset.zone = key;
+                zoneEl.className = `map-zone ${zones[key].color} ${zones[key].position} rounded-md flex items-center justify-center text-center p-2 font-semibold text-gray-800 shadow-md border-2 border-transparent`;
+                zoneEl.textContent = zones[key].name;
+                zoneEl.onclick = () => displayZoneInfo(key);
+                mapContainer.appendChild(zoneEl);
+            });
+
+            displayPersonaInfo('family');
+            displayZoneInfo('social');
+
+        });
+    </script>
+</body>
+</html>
+
